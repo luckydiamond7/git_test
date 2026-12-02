@@ -1,0 +1,20 @@
+__include__:
+- ./dfine_n_n5_duo.yml
+output_dir: /root/sqwu/D-FINE/output/D_FINE_N_UIE_Ours_6_RUOD
+exp_name: D_FINE_N_UIE_Ours_6_RUOD
+num_classes: 10
+train_dataloader:
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/RUOD/images/train
+    ann_file: /root/sqwu/D-FINE/data/RUOD/annotations/instances_train.json
+    type: Ours6SAMCocoDetection
+  collate_fn:
+    type: Ours6SAMBatchImageCollateFunction
+val_dataloader:
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/RUOD/images/test
+    ann_file: /root/sqwu/D-FINE/data/RUOD/annotations/instances_test.json
+    type: Ours6SAMCocoDetection
+  collate_fn:
+    type: Ours6SAMBatchImageCollateFunction
+summary_dir: /root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_6_RUOD/tensorboard

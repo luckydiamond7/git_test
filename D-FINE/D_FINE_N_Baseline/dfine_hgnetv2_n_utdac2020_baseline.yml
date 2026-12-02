@@ -1,0 +1,24 @@
+# New UTDAC2020 configuration; original configurations/code unchanged.
+__include__: ['./dfine_hgnetv2_n_duo_baseline.yml']
+output_dir: /root/sqwu/D-FINE/output/D_FINE_N_Baseline_UTDAC2020
+exp_name: D_FINE_N_Baseline_UTDAC2020
+summary_dir: /root/sqwu/D-FINE/logs/D_FINE_N_Baseline_UTDAC2020/tensorboard
+num_classes: 4
+remap_mscoco_category: false
+epochs: 100
+use_wandb: false
+gradient_accumulation_steps: 4
+HGNetv2:
+  pretrained: false
+
+train_dataloader:
+  total_batch_size: 8
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/UTDAC2020/images/train
+    ann_file: /root/sqwu/D-FINE/data/UTDAC2020/annotations/instances_train2017_zero_based.json
+
+val_dataloader:
+  total_batch_size: 16
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/UTDAC2020/images/test
+    ann_file: /root/sqwu/D-FINE/data/UTDAC2020/annotations/instances_val2017_zero_based.json

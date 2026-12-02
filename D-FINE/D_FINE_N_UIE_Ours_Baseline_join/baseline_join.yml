@@ -1,0 +1,15 @@
+__include__: ['../configs/dfine/underwater/dfine_hgnetv2_n_duo.yml']
+
+# Original baseline architecture and criterion; only the SAM-aware input pipeline changes.
+gradient_accumulation_steps: 1
+use_wandb: false
+train_dataloader:
+  dataset:
+    type: BaselineJoinSAMCocoDetection
+  collate_fn:
+    type: BaselineJoinSAMBatchImageCollateFunction
+val_dataloader:
+  dataset:
+    type: BaselineJoinSAMCocoDetection
+  collate_fn:
+    type: BaselineJoinSAMBatchImageCollateFunction

@@ -1,0 +1,35 @@
+
+__include__: ['./dfine_n_n5_duo.yml']
+output_dir: /root/sqwu/D-FINE/output/D_FINE_N_UIE_Ours_6_no_join_DUO
+exp_name: D_FINE_N_UIE_Ours_6_no_join_DUO
+summary_dir: /root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_6_no_join_DUO/tensorboard
+num_classes: 4
+remap_mscoco_category: false
+epochs: 100
+
+Ours6NoJoin1SAMBatchImageCollateFunction:
+  base_size: 640
+  base_size_repeat: null
+  stop_epoch: 90
+  ema_restart_decay: 0.9999
+
+train_dataloader:
+  total_batch_size: 8
+  dataset:
+    type: Ours6NoJoin1SAMCocoDetection
+    img_folder: /root/sqwu/D-FINE/data/DUO/images/train
+    ann_file: /root/sqwu/D-FINE/data/DUO/annotations/instances_train_zero_based.json
+    region_dir: /root/sqwu/D-FINE/data/DUO/images/train-regions
+  collate_fn:
+    type: Ours6NoJoin1SAMBatchImageCollateFunction
+
+val_dataloader:
+  total_batch_size: 16
+  dataset:
+    type: Ours6NoJoin1SAMCocoDetection
+    img_folder: /root/sqwu/D-FINE/data/DUO/images/val
+    ann_file: /root/sqwu/D-FINE/data/DUO/annotations/instances_val_zero_based.json
+    region_dir: /root/sqwu/D-FINE/data/DUO/images/val-regions
+  collate_fn:
+    type: Ours6NoJoin1SAMBatchImageCollateFunction
+    base_size_repeat: null

@@ -1,0 +1,38 @@
+nohup: ignoring input
+[transformers] Disabling PyTorch because PyTorch >= 2.4 is required but found 2.1.2+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+VGG model is loaded
+INITIAL epoch=0, psnr=16.8079, ssim=0.804793, best_psnr=16.8079
+epoch=1, lr=0.0002, loss=0.308660, mse=0.033617, vgg=0.047702, ssim_loss=0.221520, region_mse=0.033579, region_ssim_loss=0.257506, region_weight=0.0200, psnr=19.1706, ssim=0.876230, best_psnr=19.1706, saved_best=True
+epoch=2, lr=0.0002, loss=0.247305, mse=0.023810, vgg=0.040746, ssim_loss=0.172883, region_mse=0.024824, region_ssim_loss=0.221840, region_weight=0.0400, psnr=21.0167, ssim=0.896866, best_psnr=21.0167, saved_best=True
+epoch=3, lr=0.0002, loss=0.201100, mse=0.012305, vgg=0.038338, ssim_loss=0.138126, region_mse=0.014281, region_ssim_loss=0.191238, region_weight=0.0600, psnr=21.0640, ssim=0.899445, best_psnr=21.0640, saved_best=True
+epoch=4, lr=0.0002, loss=0.187944, mse=0.011494, vgg=0.035457, ssim_loss=0.125762, region_mse=0.013493, region_ssim_loss=0.176882, region_weight=0.0800, psnr=20.9634, ssim=0.901131, best_psnr=21.0640, saved_best=False
+epoch=5, lr=0.0002, loss=0.183376, mse=0.010860, vgg=0.035870, ssim_loss=0.118544, region_mse=0.012881, region_ssim_loss=0.168139, region_weight=0.1000, psnr=21.2379, ssim=0.904082, best_psnr=21.2379, saved_best=True
+epoch=6, lr=0.0002, loss=0.176653, mse=0.010201, vgg=0.033654, ssim_loss=0.112285, region_mse=0.011574, region_ssim_loss=0.159372, region_weight=0.1200, psnr=20.9421, ssim=0.902017, best_psnr=21.2379, saved_best=False
+epoch=7, lr=0.0002, loss=0.173300, mse=0.009668, vgg=0.033696, ssim_loss=0.106909, region_mse=0.010719, region_ssim_loss=0.153758, region_weight=0.1400, psnr=21.5362, ssim=0.911370, best_psnr=21.5362, saved_best=True
+epoch=8, lr=0.0002, loss=0.170821, mse=0.009272, vgg=0.033327, ssim_loss=0.102810, region_mse=0.010004, region_ssim_loss=0.148815, region_weight=0.1600, psnr=21.7659, ssim=0.911479, best_psnr=21.7659, saved_best=True
+epoch=9, lr=0.0002, loss=0.166070, mse=0.008434, vgg=0.031651, ssim_loss=0.098382, region_mse=0.009108, region_ssim_loss=0.144241, region_weight=0.1800, psnr=21.8987, ssim=0.910945, best_psnr=21.8987, saved_best=True
+epoch=10, lr=0.0002, loss=0.166908, mse=0.008493, vgg=0.031706, ssim_loss=0.096756, region_mse=0.008932, region_ssim_loss=0.140834, region_weight=0.2000, psnr=21.8559, ssim=0.911780, best_psnr=21.8987, saved_best=False
+epoch=11, lr=0.0002, loss=0.163346, mse=0.008377, vgg=0.030527, ssim_loss=0.094981, region_mse=0.008788, region_ssim_loss=0.138515, region_weight=0.2000, psnr=22.5372, ssim=0.921513, best_psnr=22.5372, saved_best=True
+epoch=12, lr=0.0002, loss=0.158825, mse=0.007857, vgg=0.030163, ssim_loss=0.092085, region_mse=0.008261, region_ssim_loss=0.135341, region_weight=0.2000, psnr=21.5298, ssim=0.910677, best_psnr=22.5372, saved_best=False
+epoch=13, lr=0.0002, loss=0.155833, mse=0.007414, vgg=0.031312, ssim_loss=0.089181, region_mse=0.007786, region_ssim_loss=0.131840, region_weight=0.2000, psnr=23.3869, ssim=0.930529, best_psnr=23.3869, saved_best=True
+epoch=14, lr=0.0002, loss=0.148877, mse=0.006832, vgg=0.029686, ssim_loss=0.085459, region_mse=0.007126, region_ssim_loss=0.127369, region_weight=0.2000, psnr=23.9443, ssim=0.933376, best_psnr=23.9443, saved_best=True
+epoch=15, lr=0.0002, loss=0.146742, mse=0.006532, vgg=0.030354, ssim_loss=0.083443, region_mse=0.006828, region_ssim_loss=0.125237, region_weight=0.2000, psnr=22.5165, ssim=0.924346, best_psnr=23.9443, saved_best=False
+epoch=16, lr=0.0002, loss=0.141835, mse=0.006043, vgg=0.029607, ssim_loss=0.080802, region_mse=0.006327, region_ssim_loss=0.120587, region_weight=0.2000, psnr=24.4652, ssim=0.938070, best_psnr=24.4652, saved_best=True
+epoch=17, lr=0.0002, loss=0.141374, mse=0.006085, vgg=0.029443, ssim_loss=0.080540, region_mse=0.006340, region_ssim_loss=0.120189, region_weight=0.2000, psnr=23.9844, ssim=0.937543, best_psnr=24.4652, saved_best=False
+epoch=18, lr=0.0002, loss=0.137962, mse=0.005644, vgg=0.029609, ssim_loss=0.078062, region_mse=0.005979, region_ssim_loss=0.117252, region_weight=0.2000, psnr=24.4365, ssim=0.940142, best_psnr=24.4652, saved_best=False
+epoch=19, lr=0.0002, loss=0.138865, mse=0.005874, vgg=0.029151, ssim_loss=0.079051, region_mse=0.006257, region_ssim_loss=0.117694, region_weight=0.2000, psnr=24.5517, ssim=0.939101, best_psnr=24.5517, saved_best=True
+epoch=20, lr=0.0002, loss=0.136714, mse=0.005711, vgg=0.029201, ssim_loss=0.077240, region_mse=0.005934, region_ssim_loss=0.116877, region_weight=0.2000, psnr=24.7075, ssim=0.942360, best_psnr=24.7075, saved_best=True
+epoch=21, lr=0.0002, loss=0.132026, mse=0.005118, vgg=0.028034, ssim_loss=0.075095, region_mse=0.005553, region_ssim_loss=0.113341, region_weight=0.2000, psnr=25.0054, ssim=0.942458, best_psnr=25.0054, saved_best=True
+epoch=22, lr=0.0002, loss=0.132856, mse=0.005247, vgg=0.028889, ssim_loss=0.075093, region_mse=0.005477, region_ssim_loss=0.112659, region_weight=0.2000, psnr=24.9753, ssim=0.942859, best_psnr=25.0054, saved_best=False
+epoch=23, lr=0.0002, loss=0.134140, mse=0.005347, vgg=0.029208, ssim_loss=0.075708, region_mse=0.005567, region_ssim_loss=0.113820, region_weight=0.2000, psnr=24.9175, ssim=0.943119, best_psnr=25.0054, saved_best=False
+epoch=24, lr=0.0002, loss=0.131441, mse=0.005172, vgg=0.028305, ssim_loss=0.074546, region_mse=0.005387, region_ssim_loss=0.111702, region_weight=0.2000, psnr=24.6692, ssim=0.942861, best_psnr=25.0054, saved_best=False
+epoch=25, lr=0.0002, loss=0.130338, mse=0.005242, vgg=0.028006, ssim_loss=0.073954, region_mse=0.005440, region_ssim_loss=0.110239, region_weight=0.2000, psnr=24.5195, ssim=0.940792, best_psnr=25.0054, saved_best=False
+epoch=26, lr=0.0002, loss=0.127421, mse=0.004858, vgg=0.027246, ssim_loss=0.072512, region_mse=0.005132, region_ssim_loss=0.108897, region_weight=0.2000, psnr=25.3872, ssim=0.944204, best_psnr=25.3872, saved_best=True
+epoch=27, lr=0.0002, loss=0.127645, mse=0.005013, vgg=0.026915, ssim_loss=0.072776, region_mse=0.005279, region_ssim_loss=0.109427, region_weight=0.2000, psnr=25.1438, ssim=0.945031, best_psnr=25.3872, saved_best=False
+epoch=28, lr=0.0002, loss=0.129224, mse=0.005091, vgg=0.028382, ssim_loss=0.072866, region_mse=0.005275, region_ssim_loss=0.109148, region_weight=0.2000, psnr=25.0289, ssim=0.944710, best_psnr=25.3872, saved_best=False
+epoch=29, lr=0.0002, loss=0.125329, mse=0.004751, vgg=0.026953, ssim_loss=0.071173, region_mse=0.004984, region_ssim_loss=0.107279, region_weight=0.2000, psnr=25.0549, ssim=0.944600, best_psnr=25.3872, saved_best=False
+epoch=30, lr=0.0002, loss=0.126100, mse=0.004694, vgg=0.027696, ssim_loss=0.071200, region_mse=0.004935, region_ssim_loss=0.107615, region_weight=0.2000, psnr=25.2538, ssim=0.944180, best_psnr=25.3872, saved_best=False
+epoch=31, lr=0.0002, loss=0.125603, mse=0.004736, vgg=0.027483, ssim_loss=0.071044, region_mse=0.004971, region_ssim_loss=0.106730, region_weight=0.2000, psnr=25.6097, ssim=0.946899, best_psnr=25.6097, saved_best=True
+epoch=32, lr=0.0002, loss=0.124800, mse=0.004700, vgg=0.027255, ssim_loss=0.070607, region_mse=0.004903, region_ssim_loss=0.106294, region_weight=0.2000, psnr=25.3852, ssim=0.946014, best_psnr=25.6097, saved_best=False
+epoch=33, lr=0.0002, loss=0.124233, mse=0.004624, vgg=0.027605, ssim_loss=0.069849, region_mse=0.004857, region_ssim_loss=0.105917, region_weight=0.2000, psnr=25.4955, ssim=0.946283, best_psnr=25.6097, saved_best=False

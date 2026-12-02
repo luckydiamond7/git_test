@@ -1,0 +1,18 @@
+1、训练
+nohup env CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u D_FINE_N_UIE_Ours_N_5/train.py \
+  -c D_FINE_N_UIE_Ours_N_5/config_utdac2020.yml \
+  -t weights/dfine_n_coco.pth --use-amp --seed 0 \
+  > logs/D_FINE_N_UIE_Ours_N_5_UTDAC2020.log 2>&1 < /dev/null &
+
+2、测试
+nohup env CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u D_FINE_N_UIE_Ours_N_5/train.py \
+  -c D_FINE_N_UIE_Ours_N_5/config_utdac2020.yml \
+  -r output/D_FINE_N_UIE_Ours_N_5_UTDAC2020/best.pth --use-amp --seed 0 \
+  --test-only \
+  --output-dir output/D_FINE_N_UIE_Ours_N_5_UTDAC2020/test \
+  --summary-dir logs/D_FINE_N_UIE_Ours_N_5_UTDAC2020/test/tensorboard \
+  > logs/D_FINE_N_UIE_Ours_N_5_UTDAC2020_test.log 2>&1 < /dev/null &
+
+best.pth 为按 mAP50:95 保存的全局最佳，也可测试 best_stg1.pth、best_stg2.pth。
+N_5 数据感知初始化仅使用当前 UTDAC2020 训练图像；原参数量/FLOPs 输出与预算检查保留。
+

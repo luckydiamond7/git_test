@@ -1,0 +1,9 @@
+__include__: ['../D_FINE_N_UIE_Ours_6/dfine_hgnetv2_n_duo.yml']
+output_dir: ./output/E0_no_samregion_DUO
+summary_dir: ./logs/E0_no_samregion_DUO/tensorboard
+exp_name: E0_no_samregion_DUO
+use_wandb: false
+# Explicitly retain the current Ours_6 physical-batch protocol.
+gradient_accumulation_steps: 1
+ablation_experiment: E0
+ablation_dataset: DUO

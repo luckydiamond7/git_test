@@ -1,0 +1,54 @@
+SAM 区域预计算 V2（与原版输出一致，保留可视化）
+
+脚本：/root/sqwu/D-FINE/UIE_Net2/SAM/precompute_region_masks_v2.py
+原 precompute_region_masks.py 已恢复为修改前的版本。
+
+V2 完整保留原版三个输出目录：
+  masks：uint16 区域索引 PNG，0 为背景，1..N 为区域 ID；
+  regions：原格式 JSON，包含每个区域的无损、未压缩 COCO-order RLE；
+  visualization：原随机种子、颜色、透明度、边界与 PNG 保存设置。
+JSON 字段、区域排序/ID、mask 与可视化像素均与原版相同。
+相同软件环境、SAM 预测输入和参数下，验证脚本会比较三个文件的完整字节。
+
+SAM 模型、checkpoint、FP32 推理、提示点、每批提示数、阈值、面积过滤、
+重复区域阈值、小区域优先规则均不改。没有缩图、降采样或减少分割区域。
+
+实现优化：
+1. RLE：NumPy 找连续段边界，替代 Python 逐像素循环，计数列表完全相同。
+2. 去重 IoU：缓存每个候选 mask 的真实面积与包围范围，只扫描交叠范围。
+   union=area_a+area_b-intersection，整数计数与原逻辑相同；排序和阈值不变。
+3. 包围框：按行列判断非零，避免为所有前景像素创建坐标数组。
+4. 可视化：一次处理所有前景像素，仍用原来的 float64 乘加和取整。
+5. PNG/JSON 使用临时文件后原子替换，减少中断产生不完整结果的情况。
+6. --skip-existing 跳过已有完整三件套。只有 mask/JSON 缺可视化时，直接
+   用已有索引图和原始 RGB 补回可视化与 JSON 路径，不重新运行 SAM。
+7. 第一张和每 50 张新处理图像输出读取、SAM、后处理、保存阶段耗时。
+
+续跑当前 DUO 训练集：
+cd /root/sqwu/D-FINE/UIE_Net2/SAM
+nohup python -u precompute_region_masks_v2.py \
+ --input-dir /root/sqwu/D-FINE/data/DUO/images/train \
+ --output-dir /root/autodl-tmp/DUO/images/train-regions \
+ --skip-existing > /root/sqwu/D-FINE/UIE_Net2/SAM/duo_train_sam_v2.log 2>&1 < /dev/null &
+
+重新生成
+nohup python -u precompute_region_masks_v2.py \
+ --input-dir /root/autodl-tmp/D-FINE/data/UTDAC2020/images/test \
+ --output-dir /root/autodl-tmp/D-FINE/data/UTDAC2020/images/test-regions \
+ > UTDAC2020_test_sam_v2.log 2>&1 &
+
+
+已有结果保留，不需要删除已有 masks/regions/visualization。
+V2 始终保存可视化，不再使用 --no-visualization 参数。
+如果已有后台任务，先确认并停止旧任务，避免两个进程写同一输出目录。
+
+修改数据集时替换 input-dir/output-dir；其他分割参数与原版相同。
+--limit N 与 --recursive 的含义保持原版；--timing-every N 仅改变耗时日志频率。
+
+结果一致性及实际 SAM 验证：
+python -u verify_precompute_region_masks_v2.py
+验证结果：precompute_region_masks_v2_verification.json
+
+性能数字应区分 CPU 保存阶段与整个脚本：RLE 单项大幅变快不代表 SAM 推理
+也按相同比例加速。高分辨率图像的 SAM 推理和原格式 PNG 压缩仍有成本，
+整体耗时以 V2 日志实际计时为准，不保证一个固定倍数或完成时间。

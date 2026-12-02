@@ -1,0 +1,10 @@
+1、训练
+nohup bash D_FINE_N_UIE_Ours_6/train_duo.sh > logs/D_FINE_N_UIE_Ours_6_DUO.log 2>&1 < /dev/null &
+
+2、测试
+nohup env CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u D_FINE_N_UIE_Ours_6/train_joint.py \
+ -c D_FINE_N_UIE_Ours_6/dfine_hgnetv2_n_duo.yml \
+ -r output/D_FINE_N_UIE_Ours_6_DUO/best_stg2.pth --test-only --use-amp \
+ --output-dir output/D_FINE_N_UIE_Ours_6_DUO/test \
+ --summary-dir logs/D_FINE_N_UIE_Ours_6_DUO/test/tensorboard \
+ > logs/D_FINE_N_UIE_Ours_6_DUO_test.log 2>&1 < /dev/null &

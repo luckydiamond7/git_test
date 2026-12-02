@@ -1,0 +1,24 @@
+__include__: ['../D_FINE_N_Baseline/dfine_hgnetv2_n_duo_baseline.yml']
+exp_name: D_FINE_N_UIE_Ours_Baseline_SAM_no_join_DUO
+output_dir: /T2007001/lyp/Mymodel/D-FINE/output/D_FINE_N_UIE_Ours_Baseline_SAM_no_join_DUO
+summary_dir: /T2007001/lyp/Mymodel/D-FINE/logs/D_FINE_N_UIE_Ours_Baseline_SAM_no_join_DUO/tensorboard
+sam_checkpoint: /T2007001/lyp/Mymodel/D-FINE/UIE_Net2/outputs/SAMRegionEnhanceNet/best_psnr.pth
+HGNetv2:
+  pretrained: false
+category_names: [holothurian, echinus, scallop, starfish]
+train_dataloader:
+  dataset:
+    type: BaselineJoinSAMCocoDetection
+    img_folder: /T2007001/lyp/Mymodel/D-FINE/data/DUO/images/train
+    ann_file: /T2007001/lyp/Mymodel/D-FINE/data/DUO/annotations/instances_train_zero_based.json
+    region_dir: /T2007001/lyp/Mymodel/D-FINE/data/DUO/images/train-regions
+  collate_fn:
+    type: BaselineJoinSAMBatchImageCollateFunction
+val_dataloader:
+  dataset:
+    type: BaselineJoinSAMCocoDetection
+    img_folder: /T2007001/lyp/Mymodel/D-FINE/data/DUO/images/val
+    ann_file: /T2007001/lyp/Mymodel/D-FINE/data/DUO/annotations/instances_val_zero_based.json
+    region_dir: /T2007001/lyp/Mymodel/D-FINE/data/DUO/images/val-regions
+  collate_fn:
+    type: BaselineJoinSAMBatchImageCollateFunction

@@ -1,0 +1,42 @@
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+# DUO: holothurian, echinus, scallop, starfish.
+# The generated annotation files remap the original category IDs 1..4 to 0..3.
+num_classes: 4
+remap_mscoco_category: False
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /root/sqwu/D-FINE/data/DUO/images/train
+    ann_file: /root/sqwu/D-FINE/data/DUO/annotations/instances_train_zero_based.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: True
+  num_workers: 4
+  drop_last: True
+  collate_fn:
+    type: BatchImageCollateFunction
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /root/sqwu/D-FINE/data/DUO/images/val
+    ann_file: /root/sqwu/D-FINE/data/DUO/annotations/instances_val_zero_based.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: False
+  num_workers: 4
+  drop_last: False
+  collate_fn:
+    type: BatchImageCollateFunction

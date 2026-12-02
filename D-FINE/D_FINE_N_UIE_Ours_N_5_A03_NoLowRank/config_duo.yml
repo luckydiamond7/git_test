@@ -1,0 +1,17 @@
+__include__: ['../D_FINE_N_UIE_Ours_N_5/config_duo.yml']
+exp_name: D_FINE_N_UIE_Ours_N_5_A03_NoLowRank_DUO
+output_dir: /T2007001/lyp/Mymodel/D-FINE/output/D_FINE_N_UIE_Ours_N_5_A03_NoLowRank_DUO
+metrics_dir: /T2007001/lyp/Mymodel/D-FINE/logs/D_FINE_N_UIE_Ours_N_5_A03_NoLowRank_DUO
+summary_dir: /T2007001/lyp/Mymodel/D-FINE/logs/D_FINE_N_UIE_Ours_N_5_A03_NoLowRank_DUO/tensorboard
+DFINE:
+  backbone: A03Backbone
+  encoder: A03Encoder
+  decoder: N5Decoder
+train_dataloader:
+  dataset:
+    img_folder: /T2007001/lyp/Mymodel/D-FINE/data/DUO/images/train
+    ann_file: /T2007001/lyp/Mymodel/D-FINE/data/DUO/annotations/instances_train_zero_based.json
+val_dataloader:
+  dataset:
+    img_folder: /T2007001/lyp/Mymodel/D-FINE/data/DUO/images/val
+    ann_file: /T2007001/lyp/Mymodel/D-FINE/data/DUO/annotations/instances_val_zero_based.json

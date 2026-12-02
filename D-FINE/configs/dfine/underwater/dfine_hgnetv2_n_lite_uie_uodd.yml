@@ -1,0 +1,9 @@
+__include__: ['./dfine_hgnetv2_n_uodd.yml']
+
+output_dir: ./output/dfine_hgnetv2_n_lite_uie_uodd
+
+HybridEncoder:
+  dim_feedforward: 448
+
+DFINETransformer:
+  dim_feedforward: 448

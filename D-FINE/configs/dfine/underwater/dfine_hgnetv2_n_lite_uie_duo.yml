@@ -1,0 +1,11 @@
+__include__: ['./dfine_hgnetv2_n_duo.yml']
+
+output_dir: ./output/dfine_hgnetv2_n_lite_uie_duo
+
+# Keep hidden_dim=128 and all decoder layers/queries for accuracy. Only shrink
+# the feed-forward expansion, which saves more than the tiny Lite UIE adds.
+HybridEncoder:
+  dim_feedforward: 448
+
+DFINETransformer:
+  dim_feedforward: 448

@@ -1,0 +1,87 @@
+D_FINE_N_UIE_Ours_N_5
+架构标记：HF_FULL_WIDTH_SVD_SPATIAL_SCALE_MAL_N5_COCO
+
+一、设计与研究来源
+本版本保留 HGNetv2-B0 全部空间卷积、P4 的两个 256 维聚合中间层、
+P5 的 512 维聚合中间层及其非线性，保留三层解码器和各层完整 FFN512。
+以原始 COCO 参数初始化，在少量线性 1×1 映射上使用可训练的低秩因子，
+压缩线性计算而不删除非线性神经元。因子之间没有 BN/激活。
+P4 第二块两个聚合映射 rank=96；P5 两个聚合映射 rank=128；
+主编码器 P4/P5 输入映射 rank=64。其余主干和原始颈部空间层保留。
+
+参考研究：
+1. Zhang et al., Accelerating Very Deep Convolutional Networks for Classification
+   and Detection, TPAMI，https://arxiv.org/abs/1505.06798
+   借鉴保留非线性并利用数据响应做低秩压缩的原则。本实现为 BN 加权与
+   图像协方差加权 SVD，并非该论文非线性/非对称重建算法的完整复现。
+2. ZoomNeXt, TPAMI 2024，https://github.com/lartpang/ZoomNeXt
+   官方源码 methods/zoomnext/layers.py 的 MHSIU 为尺度选择提供启发。
+   在现有 P2/P3/P4 对齐特征上，使用四组位置相关的三尺度 softmax 权重。
+   零初始化残差增益使这条新增分支开始时不扰动原 HF 融合，再逐步学习。
+   这是紧凑迁移版本，不引入三份输入图像、分割训练或完整 RGPU。
+3. DEIM, CVPR 2025，https://github.com/Intellindust-AI-Lab/DEIM
+   迁移官方 Matchability-Aware Loss（MAL）：正样本目标为 IoU^gamma，
+   正样本权重为 1；负样本用预测置信度^gamma 加权。前 10 轮从 VFL
+   线性过渡到 MAL，避免初始化时分类目标突然变化；覆盖原有各辅助头。
+   本版本没有迁移 DEIM 的 Dense O2O 数据增强，不能称为完整 DEIM。
+4. 保留本地 HF-DFINE 的 CAF、DySample、Outer-SNWD 思路，以及既有 P3
+   目标中心监督、200 个粗尺度/100 个细尺度查询、1024 细尺度候选。
+   P3/P4/P5 的完整交叉注意力 memory 仍为 8400 个位置（640 输入），
+   不是只保留 1024 个交叉注意力位置。候选筛选只影响初始查询生成。
+
+二、预训练与初始化
+只允许 /root/sqwu/D-FINE/weights/dfine_n_coco.pth（原始 80 类 COCO）。
+不使用任何已经在 DUO 上训练过的 Baseline、N_3、N_4 或历史版本权重。
+首先按 BN 加权 SVD 分解原始参数；再确定性选取 32 张训练集图像估计
+各映射的输入二阶矩，在分开的 8 张训练图像上检查重建误差，仅接受
+误差不增加的数据感知分解。只读取训练图像，不读取标签或测试图像。
+这不是检测 mAP 验证，重建误差下降不代表 mAP 必然上升。
+初始化用的原始 COCO 参考网络在训练前释放；正式训练没有外部教师。
+初始化报告保存 logs/D_FINE_N_UIE_Ours_N_5/initialization.json。
+所有低秩因子在正式训练中正常更新，不冻结主干。
+
+三、体量与训练设置
+测量输入为完整 640×640，1 MAC = 2 FLOPs，包含完整三层推理图。
+训练模型参数：2,971,707（2.971707M）；部署模型参数：2,961,749。
+calflops：6,402,349,968；采样、注意力融合等保守运算余量：53,504,000。
+预算口径合计：6,455,853,968（6.455854G）。
+同口径 Baseline：训练 3,733,749 参数，部署 3,724,463 参数，7.136817G。
+入口会强制检查训练/部署参数均不超过 3M、完整图 FLOPs 不超过 6.5G，
+并且严格低于 Baseline；不能用减小输入尺寸满足预算。
+
+DUO-small，100 轮，seed=0，AMP；物理 batch=8；梯度累积=4，等效 32；
+验证 batch=16；原学习率主干 0.0001、其余 0.0002，AdamW。
+训练前 90 轮保留原多尺度与增强。最后 10 轮关闭强增强，连续更新当前
+模型、优化器与 EMA，学习率余弦降到阶段初始值的 0.1，不反复回滚权重。
+主损失保留 L1/FGL/DDF 与 HF-GIoU 混合，分类过渡到 MAL。
+最佳权重与 best_metrics.json 对应同一轮；断点记录各阶段最佳值和 LR 状态。
+新架构标记与完整设置校验会拒绝旧 N_5 或其他实验的断点。
+
+四、后台训练（项目根目录运行）
+cd /root/sqwu/D-FINE
+nohup bash D_FINE_N_UIE_Ours_N_5/train_duo_small.sh > logs/D_FINE_N_UIE_Ours_N_5.log 2>&1 < /dev/null &
+
+日志：/root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_N_5.log
+结构化指标与 TensorBoard：/root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_N_5/
+运行进程号：/root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_N_5.pid
+结果与权重：/root/sqwu/D-FINE/output/D_FINE_N_UIE_Ours_N_5/
+全程最佳：best.pth；阶段最佳：best_stg1.pth、best_stg2.pth；续训：last.pth。
+启动脚本有 flock 防重复启动保护，已有 last.pth 时拒绝重新覆盖训练。
+
+tail -f /root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_N_5.log
+
+续训：
+cd /root/sqwu/D-FINE
+nohup python -u D_FINE_N_UIE_Ours_N_5/train.py -c D_FINE_N_UIE_Ours_N_5/config.yml -r output/D_FINE_N_UIE_Ours_N_5/last.pth --use-amp --seed 0 >> logs/D_FINE_N_UIE_Ours_N_5.log 2>&1 < /dev/null &
+续训前确认原训练进程已退出；续训不重新进行 COCO 初始化。
+
+评估完整实验权重：
+python D_FINE_N_UIE_Ours_N_5/train.py -c D_FINE_N_UIE_Ours_N_5/config.yml -r output/D_FINE_N_UIE_Ours_N_5/best.pth --test-only
+
+体量复核：
+OMP_NUM_THREADS=4 python D_FINE_N_UIE_Ours_N_5/profile_model.py -c D_FINE_N_UIE_Ours_N_5/config.yml --json-output logs/D_FINE_N_UIE_Ours_N_5/profile.json
+实现检查：
+OMP_NUM_THREADS=4 python D_FINE_N_UIE_Ours_N_5/design_checks.py
+OMP_NUM_THREADS=4 python D_FINE_N_UIE_Ours_N_5/smoke_test.py
+检查结果仅用于确认实现可运行，不是完整精度实验结果。最终是否超过
+Baseline，必须在完整 100 轮实验结束后比较，当前不作涨点承诺。

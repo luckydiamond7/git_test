@@ -1,0 +1,17 @@
+__include__: ['../D_FINE_N_UIE_Ours_N_5/config_utdac2020.yml']
+exp_name: D_FINE_N_UIE_Ours_N_5_A05_GlobalTop300_UTDAC2020
+output_dir: /T2007001/lyp/Mymodel/D-FINE/output/D_FINE_N_UIE_Ours_N_5_A05_GlobalTop300_UTDAC2020
+metrics_dir: /T2007001/lyp/Mymodel/D-FINE/logs/D_FINE_N_UIE_Ours_N_5_A05_GlobalTop300_UTDAC2020
+summary_dir: /T2007001/lyp/Mymodel/D-FINE/logs/D_FINE_N_UIE_Ours_N_5_A05_GlobalTop300_UTDAC2020/tensorboard
+DFINE:
+  backbone: N5Backbone
+  encoder: N5Encoder
+  decoder: A05Decoder
+train_dataloader:
+  dataset:
+    img_folder: /T2007001/lyp/Mymodel/D-FINE/data/UTDAC2020/images/train
+    ann_file: /T2007001/lyp/Mymodel/D-FINE/data/UTDAC2020/annotations/instances_train2017_zero_based.json
+val_dataloader:
+  dataset:
+    img_folder: /T2007001/lyp/Mymodel/D-FINE/data/UTDAC2020/images/test
+    ann_file: /T2007001/lyp/Mymodel/D-FINE/data/UTDAC2020/annotations/instances_val2017_zero_based.json

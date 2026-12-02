@@ -1,0 +1,18 @@
+1、训练
+nohup env CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u D_FINE_N_Baseline/train.py \
+  -c D_FINE_N_Baseline/dfine_hgnetv2_n_utdac2020_baseline.yml \
+  -t weights/dfine_n_coco.pth --use-amp --seed 0 \
+  > logs/D_FINE_N_Baseline_UTDAC2020.log 2>&1 < /dev/null &
+
+
+2、测试
+nohup env CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u D_FINE_N_Baseline/train.py \
+  -c D_FINE_N_Baseline/dfine_hgnetv2_n_utdac2020_baseline.yml \
+  -r output/D_FINE_N_Baseline_UTDAC2020/best_stg2.pth --use-amp --seed 0 \
+  --test-only \
+  --output-dir output/D_FINE_N_Baseline_UTDAC2020/test \
+  --summary-dir logs/D_FINE_N_Baseline_UTDAC2020/test/tensorboard \
+  > logs/D_FINE_N_Baseline_UTDAC2020_test.log 2>&1 < /dev/null &
+
+保留原分阶段保存逻辑：best_stg1.pth、best_stg2.pth。
+仅完成第一阶段时用 best_stg1.pth；完整实验可分别测试两者比较。

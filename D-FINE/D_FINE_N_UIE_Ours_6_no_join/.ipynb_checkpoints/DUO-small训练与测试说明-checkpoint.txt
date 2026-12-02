@@ -1,0 +1,12 @@
+1、训练
+nohup bash D_FINE_N_UIE_Ours_6_no_join/train_duo_small.sh > logs/D_FINE_N_UIE_Ours_6_no_join_DUO_small.log 2>&1 < /dev/null &
+
+2、测试
+nohup env CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 python -u D_FINE_N_UIE_Ours_6_no_join_1/train.py \
+  -c D_FINE_N_UIE_Ours_6_no_join_1/dfine_hgnetv2_n_duo_small.yml \
+  -r output/D_FINE_N_UIE_Ours_6_no_join_1_DUO_small/best_stg2.pth --test-only --use-amp --seed 0 \
+  --uie-pretrained-checkpoint /root/sqwu/D-FINE/UIE_Net2/outputs/SAMRegionEnhanceNet/best_psnr.pth \
+  --output-dir output/D_FINE_N_UIE_Ours_6_no_join_1_DUO_small/test \
+  --summary-dir logs/D_FINE_N_UIE_Ours_6_no_join_1_DUO_small/test/tensorboard \
+  > logs/D_FINE_N_UIE_Ours_6_no_join_1_DUO_small_test.log 2>&1 < /dev/null &
+

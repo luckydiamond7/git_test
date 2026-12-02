@@ -1,0 +1,30 @@
+__include__:
+- ./dfine_n_n5_duo.yml
+output_dir: /root/sqwu/D-FINE/output/D_FINE_N_UIE_Ours_6_DUO_small
+exp_name: D_FINE_N_UIE_Ours_6_DUO_small
+num_classes: 4
+Ours6SAMBatchImageCollateFunction:
+  base_size: 640
+  base_size_repeat: null
+  stop_epoch: 90
+  ema_restart_decay: 0.9999
+train_dataloader:
+  dataset:
+    type: Ours6SAMCocoDetection
+    img_folder: /root/sqwu/D-FINE/data/DUO-small/images/train
+    ann_file: /root/sqwu/D-FINE/data/DUO-small/annotations/instances_train.json
+    region_dir: /root/sqwu/D-FINE/data/DUO-small/images/train-regions
+  collate_fn:
+    type: Ours6SAMBatchImageCollateFunction
+  total_batch_size: 8
+val_dataloader:
+  dataset:
+    type: Ours6SAMCocoDetection
+    img_folder: /root/sqwu/D-FINE/data/DUO-small/images/test
+    ann_file: /root/sqwu/D-FINE/data/DUO-small/annotations/instances_test.json
+    region_dir: /root/sqwu/D-FINE/data/DUO-small/images/test-regions
+  collate_fn:
+    type: Ours6SAMBatchImageCollateFunction
+    base_size_repeat: null
+  total_batch_size: 16
+summary_dir: /root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_6_DUO_small/tensorboard

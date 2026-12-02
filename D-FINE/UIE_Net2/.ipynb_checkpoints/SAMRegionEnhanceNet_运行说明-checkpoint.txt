@@ -1,0 +1,83 @@
+SAMRegionEnhanceNet：轻量 SAM 区域条件水下图像增强
+=================================================
+
+一、文件与输入
+服务器目录：/root/sqwu/D-FINE/UIE_Net
+  model/sam_region_enhance_net.py   增强模型
+  sam_region_losses.py            区域 MSE 与区域 SSIM
+  run_sam_region_enhance.py        train / test / audit
+  SAMRegionEnhanceNet_运行说明.txt  增强网络运行说明文档
+
+直接读取LSUI数据：
+  /root/sqwu/D-FINE/UIE_Net/data/LSUI/train/input
+  /root/sqwu/D-FINE/UIE_Net/data/LSUI/train/target
+  /root/sqwu/D-FINE/UIE_Net/data/LSUI/train/input-regions/regions/*.json
+  /root/sqwu/D-FINE/UIE_Net/data/LSUI/train/input-regions/masks/*.png
+  test 的路径同上，将 train 换成 test。
+不读取 sam-regions 文件夹，不需要重新运行 SAM；可视化文件不作为输入。
+按原图文件名配对 target，按原图 stem 配对 JSON；从 JSON 的 mask 字段加载编号 PNG。
+第一次加载每张图像时，还会解码 JSON RLE 核对其与 PNG 完全一致，避免用错 mask。
+mask 是 uint16 编号图，0 为未覆盖背景，1..N 为互不重叠的区域。
+图像、target、mask 同步旋转/翻转；图像用双线性 resize，mask 用最近邻 resize。
+网络输入只有原始 RGB 和 SAM 区域编号图，没有 target、VGG、SAM encoder 特征或区域截图。
+target 只参与训练损失及测试指标。这里的 SAM 提供区域分组，不是带类别标签的语义真值。
+
+二、网络结构
+RGB -> 3x3 Conv(8) -> GatedBlock(8) ------------------------------ skip1
+                        -> stride2 Conv(16) -> 2x GatedBlock ---- skip2
+                             -> stride2 Conv(32) -> 4x GatedBlock
+                             -> 1x1 Conv(16) + bilinear upsample + skip2
+                             -> 2x GatedBlock(16)
+                        -> 1x1 Conv(8) + bilinear upsample + skip1
+                        -> GatedBlock(8) -> F
+
+RGB + mask -> 每区域 RGB 均值/标准差(6)
+F + mask   -> 每区域 feature mean(8)
+两者拼接(14) -> 共享 MLP(14->64->22)
+             -> 每区域 gamma(8), beta(8), RGB gain(3), RGB bias(3)
+             -> 根据 mask 广播回原图空间
+             -> F_region = F * (1 + 0.25*tanh(gamma)) + 0.25*tanh(beta)
+             -> 3x3 Conv(F_region) 得到 detail residual
+输出 = RGB*(1+0.5*tanh(gain)) + 0.25*tanh(bias) + detail residual
+
+GatedBlock：GroupNorm(1组) -> 1x1扩展2C -> DW3x3 -> 两半通道相乘
+           -> 全局池化+1x1通道调制 -> 1x1投影 -> 可学习残差缩放+输入。
+
+三、损失与训练
+增强损失由全图损失+SAM分割区域局部损失构成：
+  L_region = 对每张图内非空 SAM 区域分别计算 MSE_r + (1-SSIM_r)，先区域平均，再图像平均。
+  L_total  = MSE_global + (1-SSIM_global) + 1.0*VGG_L1 + lambda_region*L_region
+lambda_region 默认0.2，前10个epoch从0.02线性增加至0.2，降低初期区域监督干扰。
+
+
+五、运行指令
+1. 参数/计算量/损失单元检查：注意这里是按照256尺寸计算的，增强模型加入到检测模型中后则对其检测模型按照640尺寸计算参数量和FLOPS
+python run_sam_region_enhance.py --mode audit --resize 256
+
+2. 训练增强模型：（注意，可以不用完整训练100Epoch，我只训练了二三十个Epoch让增强网络初步获得增强能力，然后后面加入到检测网络中后再随着检测任务进行完整训练）
+python -u run_sam_region_enhance.py --mode train --data-root /root/sqwu/D-FINE/UIE_Net/data/LSUI --output-dir /root/sqwu/D-FINE/UIE_Net/outputs/SAMRegionEnhanceNet --epochs 100 --batch-size 8 --resize 256 --num-workers 4 --lr 0.0002 --region-weight 0.2 --vgg-weight 1.0
+
+3. 后台训练（下面是运行说明，交付时没有启动完整训练）：
+nohup python -u run_sam_region_enhance.py --mode train --data-root /root/sqwu/D-FINE/UIE_Net2/data/LSUI --output-dir /root/sqwu/D-FINE/UIE_Net2/outputs/SAMRegionEnhanceNet --epochs 100 --batch-size 8 --resize 256 --num-workers 4 --lr 0.0002 --region-weight 0.2 --vgg-weight 1.0 > /root/sqwu/D-FINE/UIE_Net2/SAMRegionEnhanceNet_train.log 2>&1 &
+
+4. 测试并保存增强图片和metrics.json：
+python run_sam_region_enhance.py --mode test --data-root /root/sqwu/D-FINE/UIE_Net/data/LSUI --checkpoint /root/sqwu/D-FINE/UIE_Net/outputs/SAMRegionEnhanceNet/best_psnr.pth --output-dir /root/sqwu/D-FINE/UIE_Net/outputs/SAMRegionEnhanceNet/test --resize 256 --num-workers 4
+
+5. 断点续训（epochs是最终总epoch，不是额外epoch）：
+python -u run_sam_region_enhance.py --mode train --data-root /root/sqwu/D-FINE/UIE_Net/data/LSUI --resume /root/sqwu/D-FINE/UIE_Net/outputs/SAMRegionEnhanceNet/last.pth --output-dir /root/sqwu/D-FINE/UIE_Net/outputs/SAMRegionEnhanceNet --epochs 100 --batch-size 8 --resize 256 --num-workers 4 --region-weight 0.2 --vgg-weight 1.0
+
+其他说明：
+训练文件：best_psnr.pth、last.pth、history.jsonl、config.json、train_log.txt、train_metrics.csv。
+按照最佳验证PSNR保存best_psnr.pth，严格提高时还保存SAMRegionEnhanceNet_epoch_XXX.pth；
+每轮始终保存last.pth，方便断点续训。首次训练保存初始最佳权重（epoch=0），
+以免训练始终没有超过初始PSNR时缺失best文件；续训恢复历史best_psnr，不重新置零。
+验证可视化与原Lite一致：默认每轮固定前4张验证图，保存在previews/epoch_XXXX/。
+每张分别保存 STEM_input.png、STEM_enhanced.png、STEM_target.png；epoch_0000为初始模型。
+--preview-count 4 可修改保存张数，--preview-count 0 可关闭，不影响验证指标计算。
+train_log.txt和终端每轮记录epoch、lr、总loss、全图MSE/VGG/SSIM损失、区域MSE/SSIM损失、
+区域权重、验证PSNR、验证SSIM、best_psnr和saved_best。
+history.jsonl提供结构化记录，train_metrics.csv便于画PSNR/SSIM/loss曲线，续训追加记录。
+指标是逐图计算后平均，best按PSNR选择。训练和测试必须保持相同resize和评估口径。
+test模式有target时计算指标；当前脚本按用户LSUI配对训练/评估场景设计。
+默认没有YAML依赖，使用argparse；全部指令使用真实绝对路径。
+不要把调试checkpoint用于正式结果；正式训练使用独立的 outputs/SAMRegionEnhanceNet。

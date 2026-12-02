@@ -1,0 +1,16 @@
+{
+  "dataset": "DUO",
+  "checkpoint_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "checkpoint_path": "REPLACE_WITH_ACTUAL_PATH",
+  "qualification": "reference_pending_protocol_audit",
+  "training_config_snapshot": null,
+  "training_command_and_logs": null,
+  "model_source_version": null,
+  "seed": null,
+  "physical_batch_and_accumulation": null,
+  "data_split_and_LSUI_pairing": null,
+  "complete_initial_state_sha256": null,
+  "initialization_weights_and_sampling": null,
+  "AMP_EMA_optimizer_epochs_selection_rule": null,
+  "note": "Unknown fields stay pending. Re-evaluation cannot repair training confounds."
+}

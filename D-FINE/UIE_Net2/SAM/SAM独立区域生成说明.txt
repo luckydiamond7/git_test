@@ -1,0 +1,7 @@
+
+修改数据集路径，生成数据集的mask信息
+LSUI数据集中的test和train两个文件夹中的input文件夹要生成SAM的mask数据；
+检测数据集（DUO、UTDAC2020）的所有图像都需要生成SAM的mask数据，这两个数据集生成比较久，每个数据集使用SAM跑，都跑接近2天
+
+使用SAM生成mask数据，修改以下路径即可
+nohup python precompute_region_masks.py --input-dir /root/sqwu/D-FINE/data/DUO/images/train --output-dir /root/autodl-tmp/DUO/images/train-regions > /root/sqwu/D-FINE/UIE_Net2/SAM/duo_train_sam.log 2>&1 &

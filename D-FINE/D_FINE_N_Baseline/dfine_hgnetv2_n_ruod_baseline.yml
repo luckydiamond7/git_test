@@ -1,0 +1,17 @@
+__include__: ['./dfine_hgnetv2_n_duo_baseline.yml']
+
+# Same training parameters as the DUO Baseline; only dataset metadata/paths change.
+output_dir: ./output/D_FINE_N_Baseline_RUOD
+exp_name: D_FINE_N_Baseline_RUOD_accum4
+num_classes: 10
+
+train_dataloader:
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/RUOD/images/train
+    ann_file: /root/sqwu/D-FINE/data/RUOD/annotations/instances_train.json
+
+val_dataloader:
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/RUOD/images/test
+    ann_file: /root/sqwu/D-FINE/data/RUOD/annotations/instances_test.json
+

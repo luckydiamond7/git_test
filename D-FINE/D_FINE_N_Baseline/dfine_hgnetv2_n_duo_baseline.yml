@@ -1,0 +1,17 @@
+__include__: ['../configs/dfine/underwater/dfine_hgnetv2_n_duo.yml']
+
+# Isolated output; never shares checkpoints with the original D-FINE or v6.
+output_dir: ./output/D_FINE_N_Baseline_duo
+exp_name: D_FINE_N_Baseline_accum4
+
+epochs: 100
+
+# Keep the requested physical dataloader sizes.
+train_dataloader:
+  total_batch_size: 8
+
+val_dataloader:
+  total_batch_size: 16
+
+gradient_accumulation_steps: 4
+

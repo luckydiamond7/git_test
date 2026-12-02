@@ -1,0 +1,100 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "files": {
+    "__init__.py": "syntax passed",
+    "base_joint_solver.py": "syntax passed",
+    "components.py": "syntax passed",
+    "config.py": "syntax passed",
+    "det_engine.py": "syntax passed",
+    "enhancement_data.py": "syntax passed",
+    "global_losses.py": "syntax passed",
+    "joint_engine.py": "syntax passed",
+    "joint_solver.py": "syntax passed",
+    "preflight.py": "syntax passed",
+    "region_data.py": "syntax passed",
+    "sam_region_enhance_net.py": "syntax passed",
+    "sam_region_losses.py": "syntax passed",
+    "smoke_test.py": "syntax passed",
+    "train_joint.py": "syntax passed",
+    "uie_objective.py": "syntax passed",
+    "verify_training.py": "syntax passed"
+  },
+  "checks": {
+    "python_syntax": "passed",
+    "config_include_paths": [
+      [
+        "baseline_join.yml",
+        "../configs/dfine/underwater/dfine_hgnetv2_n_duo.yml"
+      ],
+      [
+        "dfine_hgnetv2_n_duo.yml",
+        "./baseline_join.yml"
+      ],
+      [
+        "dfine_hgnetv2_n_duo_small.yml",
+        "./baseline_join.yml"
+      ],
+      [
+        "dfine_hgnetv2_n_utdac2020.yml",
+        "./dfine_hgnetv2_n_duo.yml"
+      ]
+    ],
+    "local_import_files": "passed (existence only; execution unverified)",
+    "Ours6_shared_implementation_equivalence": {
+      "sam_region_enhance_net.py": true,
+      "sam_region_losses.py": true,
+      "global_losses.py": true,
+      "enhancement_data.py": true,
+      "uie_objective.py": true
+    },
+    "shell_LF_and_entry_reference": "passed for four shell scripts; bash syntax unverified",
+    "bash_available": null,
+    "dependencies": {
+      "torch": false,
+      "torchvision": false,
+      "yaml": false,
+      "PIL": true,
+      "numpy": true,
+      "scipy": false,
+      "tensorboard": false,
+      "faster_coco_eval": false
+    },
+    "data_paths": {
+      "D:\\LYP\\model\\nodatamodel\\D-FINE\\data\\DUO": false,
+      "D:\\LYP\\model\\nodatamodel\\D-FINE\\data\\UTDAC2020": false,
+      "D:\\LYP\\model\\nodatamodel\\D-FINE\\UIE_Net2\\data\\LSUI": false,
+      "D:\\LYP\\model\\nodatamodel\\D-FINE\\UIE_Net2\\outputs\\SAMRegionEnhanceNet\\best_psnr.pth": false,
+      "D:\\LYP\\model\\nodatamodel\\D-FINE\\weights\\dfine_n_coco.pth": true
+    },
+    "COCO_zip_integrity": true,
+    "COCO_metadata_has_baseline_backbone": true,
+    "COCO_metadata_has_num_points_scale": true,
+    "final_all_python_syntax": "passed (17 files)",
+    "launcher_cli_arguments": "passed (all long options exist in build_parser)",
+    "no_N5_python_imports": "passed",
+    "SAM_dataset_registration_rename_equivalence": "passed"
+  },
+  "runtime_attempts": {
+    "duo": {
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\LYP\\model\\nodatamodel\\D-FINE\\D_FINE_N_UIE_Ours_Baseline_join\\verify_training.py\", line 9, in <module>\n    import torch\nModuleNotFoundError: No module named 'torch'\n",
+      "stdout": ""
+    },
+    "utdac2020": {
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\LYP\\model\\nodatamodel\\D-FINE\\D_FINE_N_UIE_Ours_Baseline_join\\verify_training.py\", line 9, in <module>\n    import torch\nModuleNotFoundError: No module named 'torch'\n",
+      "stdout": ""
+    },
+    "smoke_test.py": {
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\LYP\\model\\nodatamodel\\D-FINE\\D_FINE_N_UIE_Ours_Baseline_join\\smoke_test.py\", line 4, in <module>\n    import torch\nModuleNotFoundError: No module named 'torch'\n",
+      "stdout": ""
+    },
+    "preflight.py": {
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\LYP\\model\\nodatamodel\\D-FINE\\D_FINE_N_UIE_Ours_Baseline_join\\preflight.py\", line 87, in <module>\n    main()\n  File \"D:\\LYP\\model\\nodatamodel\\D-FINE\\D_FINE_N_UIE_Ours_Baseline_join\\preflight.py\", line 64, in main\n    cfg = load_config(args.config)\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\LYP\\model\\nodatamodel\\D-FINE\\D_FINE_N_UIE_Ours_Baseline_join\\preflight.py\", line 8, in load_config\n    import yaml\nModuleNotFoundError: No module named 'yaml'\n",
+      "stdout": ""
+    }
+  },
+  "server_only_training_confirmed_by_user": true
+}

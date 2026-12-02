@@ -1,0 +1,27 @@
+cd /root/sqwu/D-FINE
+CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 python -u \
+  D_FINE_N_UIE_Ours_6_no_join/visualize_results.py \
+  -c D_FINE_N_UIE_Ours_6_no_join/dfine_hgnetv2_n_duo.yml \
+  -r output/D_FINE_N_UIE_Ours_6_no_join_DUO/best_stg2.pth \
+  -i data/DUO/images/val \
+  --annotations data/DUO/annotations/instances_val_zero_based.json \
+  --sam-dir data/DUO/images/val-regions \
+  -o output/D_FINE_N_UIE_Ours_6_no_join_DUO_visualization \
+  --draw-on enhanced \
+  -d cuda:0 \
+  --threshold 0.4 \
+  --use-amp
+
+cd /root/sqwu/D-FINE
+CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 python -u \
+  D_FINE_N_UIE_Ours_6_no_join/visualize_results.py \
+  -c D_FINE_N_UIE_Ours_6_no_join/dfine_hgnetv2_n_utdac2020.yml \
+  -r output/D_FINE_N_UIE_Ours_6_no_join_UTDAC2020/best_stg2.pth \
+  -i data/UTDAC2020/images/test \
+  --annotations data/UTDAC2020/annotations/instances_val2017_zero_based.json \
+  --sam-dir data/UTDAC2020/images/test-regions \
+  -o output/D_FINE_N_UIE_Ours_6_no_join_UTDAC2020_visualization \
+  --draw-on enhanced \
+  -d cuda:0 \
+  --threshold 0.4 \
+  --use-amp

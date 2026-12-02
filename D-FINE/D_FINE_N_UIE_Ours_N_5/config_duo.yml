@@ -1,0 +1,77 @@
+__include__:
+- ../configs/dfine/underwater/dfine_hgnetv2_n_duo.yml
+output_dir: /root/sqwu/D-FINE/output/D_FINE_N_UIE_Ours_N_5_DUO
+exp_name: D_FINE_N_UIE_Ours_N_5_DUO
+num_classes: 4
+# DUO zero-based annotation IDs are 0..3; do not remap to COCO-80.
+remap_mscoco_category: false
+gradient_accumulation_steps: 4
+epochs: 100
+HGNetv2:
+  pretrained: false
+DFINE:
+  backbone: N5Backbone
+  encoder: N5Encoder
+  decoder: N5Decoder
+criterion: N5Criterion
+train_dataloader:
+  total_batch_size: 8
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/DUO/images/train
+    ann_file: /root/sqwu/D-FINE/data/DUO/annotations/instances_train_zero_based.json
+val_dataloader:
+  total_batch_size: 16
+  dataset:
+    img_folder: /root/sqwu/D-FINE/data/DUO/images/val
+    ann_file: /root/sqwu/D-FINE/data/DUO/annotations/instances_val_zero_based.json
+N5Backbone:
+  freeze_norm: false
+  p4_rank: 96
+  p5_rank: 128
+N5Encoder:
+  bridge_width: 64
+  projection_groups: 4
+  input_rank: 64
+N5Decoder:
+  anchor_base: 0.025
+  fine_queries: 100
+  p3_attention_prior: 0.1
+  fine_candidate_topk: 1024
+N5Criterion:
+  weight_dict:
+    loss_vfl: 1
+    loss_bbox: 5
+    loss_giou: 2
+    loss_fgl: 0.15
+    loss_ddf: 1.5
+  losses:
+  - vfl
+  - boxes
+  - local
+  alpha: 0.75
+  gamma: 2.0
+  reg_max: 32
+  outer_ratio: 1.15
+  iou_ratio: 0.3
+  nwd_constant: 12.8
+  matcher:
+    type: HungarianMatcher
+    weight_dict:
+      cost_class: 2
+      cost_bbox: 5
+      cost_giou: 2
+    alpha: 0.25
+    gamma: 2.0
+  hf_mix: 0.5
+  hf_warmup_epochs: 10
+  fine_objectness_weight: 0.25
+  mal_warmup_epochs: 10
+stage2_final_lr_ratio: 0.1
+metrics_dir: /root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_N_5_DUO
+summary_dir: /root/sqwu/D-FINE/logs/D_FINE_N_UIE_Ours_N_5_DUO/tensorboard
+
+subspace_initialization:
+  fit_images: 32
+  check_images: 8
+  samples: 128
+  seed: 0

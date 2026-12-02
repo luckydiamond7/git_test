@@ -1,0 +1,58 @@
+{
+  "RLE_cases": 288,
+  "region_selection_cases": 270,
+  "visualization_cases": 20,
+  "SAM_generator_source_unchanged": true,
+  "real_SAM_samples": [
+    {
+      "original_save_seconds": 0.891666267067194,
+      "v2_save_seconds": 0.1398218721151352,
+      "three_files_byte_identical": true,
+      "hashes": {
+        "masks/218.png": "d57cc1c80fe43112417f4de829cad4f8a6fccb95cb9723a471134d89f288417c",
+        "regions/218.json": "d19b30470ffebd36b9c06574a8c382d9cec4418ed7de63e5a5094d2a9785a09c",
+        "visualization/218.png": "160de059be8cefafb84c3af3fadc7252e5efb7c69e14e76ef1c01599fca78db0"
+      },
+      "image": "218.jpg",
+      "shape": [
+        405,
+        720
+      ],
+      "regions": 18,
+      "original_selection_seconds": 0.046349503099918365,
+      "v2_selection_seconds": 0.0034641996026039124
+    },
+    {
+      "original_save_seconds": 41.609646551311016,
+      "v2_save_seconds": 4.292036317288876,
+      "three_files_byte_identical": true,
+      "hashes": {
+        "masks/2182.png": "ae9664fc46430c2430469382c608383796c15dfd4a17b57fdd0767a2e7b23746",
+        "regions/2182.json": "4118a90d21744e2bb8ac3134d9fa1a26804d304eeb81c7b195493a008e9678ec",
+        "visualization/2182.png": "9f41c6fa83ffd766f2334fa20f9d9719c9e64246dd342de6a6af358707e5a533"
+      },
+      "image": "2182.jpg",
+      "shape": [
+        2160,
+        3840
+      ],
+      "regions": 32,
+      "original_selection_seconds": 7.274527687579393,
+      "v2_selection_seconds": 0.1866956166923046
+    }
+  ],
+  "repair_recovers_original_files_without_SAM": true,
+  "checks_passed": true,
+  "continuation": {
+    "pid": 13000,
+    "input_dir": "/root/sqwu/D-FINE/data/DUO/images/train",
+    "output_dir": "/root/autodl-tmp/DUO/images/train-regions",
+    "skip_existing": true,
+    "visualization_saved": true,
+    "visualizations_repaired": 10,
+    "complete_existing_preserved": 1338,
+    "startup_confirmed": true
+  },
+  "original_script_SHA256": "90dd9b3244cedc8a1c4ca6c9b3fd2e736019c1baa5803cd9723680d88973ebf2",
+  "v2_script_SHA256": "d3682194903a37efe16b662879efb4a4abf8737e6731f233aa12225506df8eae"
+}

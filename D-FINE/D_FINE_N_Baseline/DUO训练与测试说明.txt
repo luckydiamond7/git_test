@@ -1,0 +1,64 @@
+1、训练
+cd /root/sqwu/D-FINE
+nohup env CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 \
+  python D_FINE_N_Baseline/train.py \
+  -c D_FINE_N_Baseline/dfine_hgnetv2_n_duo_baseline.yml \
+  --use-amp \
+  --seed=0 \
+  -t weights/dfine_n_coco.pth \
+  > logs/D_FINE_N_Baseline_duo.log 2>&1 &
+
+输出目录：
+  output/D_FINE_N_Baseline_duo
+主要权重：
+  output/D_FINE_N_Baseline_duo/best_stg1.pth
+  output/D_FINE_N_Baseline_duo/best_stg2.pth
+
+注意：训练过程中的最佳权重为best_stg1.pth或者best_stg2.pth，只有best_stg1.pth时就用best_stg1.pth，2个都有时就用best_stg2.pth
+
+2、测试
+训练完整结束后，优先测试第二阶段最佳权重 best_stg2.pth：
+
+CUDA_VISIBLE_DEVICES=0 python \
+  D_FINE_N_Baseline/train.py \
+  -c D_FINE_N_Baseline/dfine_hgnetv2_n_duo_baseline.yml \
+  --test-only \
+  -r output/D_FINE_N_Baseline_duo/best_stg2.pth \
+  --seed=0 \
+  --output-dir output/D_FINE_N_Baseline_duo_test \
+  > logs/D_FINE_N_Baseline_duo_test.log 2>&1
+
+
+检测结果可视化
+cd /root/sqwu/D-FINE
+
+CUDA_VISIBLE_DEVICES=0 python \
+  D_FINE_N_Baseline/visualize_detections.py \
+  -c D_FINE_N_Baseline/dfine_hgnetv2_n_duo_baseline.yml \
+  -r output/D_FINE_N_Baseline_duo/best_stg2.pth \
+  -i data/DUO/images/val \
+  -o output/D_FINE_N_Baseline_duo_visualization \
+  -d cuda:0 \
+  --threshold 0.4 \
+  --use-amp
+  
+
+参数量和FLOPS计算：
+  cd /root/sqwu/D-FINE
+
+CUDA_VISIBLE_DEVICES=0 python \
+  D_FINE_N_Baseline/profile_model.py \
+  -c D_FINE_N_Baseline/dfine_hgnetv2_n_duo_baseline.yml \
+  -t weights/dfine_n_coco.pth \
+  --height 640 \
+  --width 640 \
+  --batch-size 1 \
+  --device cuda
+
+结果
+Input shape: (1, 3, 640, 640), device=cuda
+Deployed D-FINE-N: params=3,724,463 (3.724463 M)
+Deployed D-FINE-N: calflops_params=3,724,461
+Deployed D-FINE-N: FLOPs=7,120,228,656 (7.120229 G)
+Deployed D-FINE-N: MACs=3,528,352,400 (3.528352 G)
+root@autodl-container-b49841aad4-c03d3eb8:~/sqwu/D-FINE# 
